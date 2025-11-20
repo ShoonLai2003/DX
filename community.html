@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>コミュニティー - DX学習支援アプリ</title>
+    <style>
+        /* --- 基本スタイル (style.css に書く内容) --- */
+        body {
+            font-family: sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            color: #333;
+        }
+        header {
+            background: #fff;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header h1 {
+            color: #007bff;
+            margin: 0;
+            font-size: 1.5rem;
+        }
+        header h1 a {
+            text-decoration: none;
+            color: inherit;
+        }
+        header nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 1.5rem;
+        }
+        header nav a {
+            text-decoration: none;
+            color: #555;
+            font-weight: bold;
+        }
+        header nav a.active {
+            color: #007bff;
+        }
+        
+        .btn { /* 共通ボタン */
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            text-decoration: none;
+        }
+        .btn:hover {
+            background: #0056b3;
+        }
+        
+        /* --- community.html 専用のスタイル --- */
+        .community-container {
+            max-width: 900px;
+            margin: 2rem auto;
+            display: flex;
+            flex-wrap: wrap; /* スマホ用に折り返し */
+            gap: 2rem;
+            padding: 0 1rem;
+        }
+        
+        .timeline {
+            flex: 2; /* 2:1の比率 */
+            min-width: 300px;
+        }
+        .community-sidebar {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .card { /* サイドバー用の共通カード */
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            margin-bottom: 1.5rem;
+        }
+        .card h3 {
+            margin-top: 0;
+        }
+
+        /* 投稿フォーム */
+        .post-form textarea {
+            width: 100%;
+            height: 80px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            padding: 0.5rem;
+            font-family: sans-serif;
+            margin-bottom: 1rem;
+            box-sizing: border-box; /* paddingを含めて幅100%にする */
+        }
+        
+        /* 投稿カード */
+        .post-card {
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            margin-bottom: 1.5rem;
+        }
+        .post-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .post-header strong {
+            font-size: 1.1rem;
+        }
+        .post-header .timestamp {
+            font-size: 0.8rem;
+            color: #777;
+        }
+        .post-body {
+            line-height: 1.6;
+        }
+        .post-actions {
+            margin-top: 1rem;
+            display: flex;
+            gap: 1rem;
+        }
+        .post-actions button {
+            background: #f0f0f0;
+            border: none;
+            border-radius: 5px;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1><a href="index.html">DX学習支援アプリ</a></h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">ホーム</a></li>
+                <li><a href="study.html">勉強</a></li>
+                <li><a href="quiz.html">クイズ</a></li>
+                <li><a href="progress.html">進捗管理</a></li>
+                <li><a href="community.html" class="active">コミュニティー</a></li>
+                <li><a href="login.html">ログイン</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="community-container">
+    
+        <div class="timeline">
+            <h2>コミュニティー</h2>
+            
+            <div class="card post-form">
+                <h3>質問や情報を共有しよう</h3>
+                <form id="new-post-form">
+                    <textarea id="post-content" placeholder="今何を勉強していますか？" required></textarea>
+                    <button type="submit" class="btn">投稿する</button>
+                </form>
+            </div>
+            
+            <div id="post-feed">
+                <div class="post-card">
+                    <div class="post-header">
+                        <strong>山田さん</strong>
+                        <span class="timestamp">・2時間前</span>
+                    </div>
+                    <p class="post-body">初級クイズ、やっと100点取れました！「2025年の崖」の問題が難しかったです。</p>
+                    <div class="post-actions">
+                        <button>👍 いいね (5)</button>
+                        <button>💬 コメント</button>
+                    </div>
+                </div>
+                
+                <div class="post-card">
+                    <div class="post-header">
+                        <strong>佐藤さん</strong>
+                        <span class="timestamp">・5時間前</span>
+                    </div>
+                    <p class="post-body">進捗管理の「強み・弱み」グラフ、便利ですね。自分は「戦略立案」が弱いみたいなので、中級の「データドリブン」の課題をもう一度やってみます。</p>
+                    <div class="post-actions">
+                        <button>👍 いいね (12)</button>
+                        <button>💬 コメント</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        
+        <aside class="community-sidebar">
+            <div class="card">
+                <h3>トピック</h3>
+                <ul>
+                    <li>雑談</li>
+                    <li>質問 (初級)</li>
+                    <li>質問 (中級)</li>
+                    <li>情報共有</li>
+                    <li>学習仲間募集</li>
+                </ul>
+            </div>
+        </aside>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('new-post-form');
+            const postContent = document.getElementById('post-content');
+            const feed = document.getElementById('post-feed');
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault(); // フォームの送信をキャンセル
+                
+                const content = postContent.value;
+                if (content.trim() === "") return; // 空の投稿はしない
+
+                // 新しい投稿カードを作成 (簡易版)
+                const newPost = document.createElement('div');
+                newPost.classList.add('post-card');
+                newPost.innerHTML = `
+                    <div class="post-header">
+                        <strong>あなた</strong>
+                        <span class="timestamp">・たった今</span>
+                    </div>
+                    <p class="post-body">${content}</p>
+                    <div class="post-actions">
+                        <button>👍 いいね (0)</button>
+                        <button>💬 コメント</button>
+                    </div>
+                `;
+
+                // タイムラインの先頭に追加
+                feed.prepend(newPost);
+
+                // フォームをクリア
+                postContent.value = "";
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ログイン - DX学習支援アプリ</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="form-container" id="login-form">
+        <h2>Log in</h2>
+        <form>
+            <label for="login-id">ユーザーID [cite: 13]</label>
+            <input type="text" id="login-id" required>
+            
+            <label for="login-pass">パスワード [cite: 15]</label>
+            <input type="password" id="login-pass" required>
+            
+            <button type="submit" class="btn">Log in [cite: 16]</button>
+            <a href="#" class="forgot-pass">Forgot password? [cite: 17]</a>
+            <p>アカウントをお持ちでないですか？ <a href="#" id="show-register">Create new account [cite: 18]</a></p>
+        </form>
+    </div>
+
+    <div class="form-container hidden" id="register-form">
+        <h2>Create new account [cite: 19]</h2>
+        <form>
+            <label for="reg-name">Name(名前) [cite: 20]</label>
+            <input type="text" id="reg-name" required>
+            
+            <label for="reg-email">Gmail / Email [cite: 23]</label>
+            <input type="email" id="reg-email" required>
+            
+            <label for="reg-pass">Create Password [cite: 24]</label>
+            <input type="password" id="reg-pass" required>
+            
+            <label for="reg-confirm-pass">Confirm Password(確認パスワード) [cite: 25]</label>
+            <input type="password" id="reg-confirm-pass" required>
+            
+            <button type="submit" class="btn">Sign in [cite: 26]</button>
+            <p>すでにアカウントをお持ちですか？ <a href="#" id="show-login">Log in</a></p>
+        </form>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

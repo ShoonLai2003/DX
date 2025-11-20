@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DX学習支援アプリ - ホーム</title>
+    
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        /* ヒーローセクション（最初の画面） */
+        .hero {
+            background-color: #007bff;
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            border-radius: 0 0 10px 10px;
+        }
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* 機能紹介セクション */
+        .features {
+            max-width: 1000px;
+            margin: 3rem auto;
+            padding: 1rem;
+            text-align: center;
+        }
+        .feature-grid {
+            display: grid;
+            /* 画面幅に応じて列数を自動調整 */
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem; /* カード間のスペース */
+            margin-top: 2rem;
+        }
+        /* study.cssの .study-card と同じデザインを再利用 */
+        .feature-card {
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            text-align: left;
+        }
+        .feature-card h4 {
+            margin-top: 0;
+            color: #007bff;
+        }
+    </style>
+</head>
+<body>
+    
+    <header>
+        <h1>DX学習支援アプリ</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html" class="active">ホーム</a></li>
+                <li><a href="study.html">勉強</a></li>
+                <li><a href="quiz.html">クイズ</a></li>
+                <li><a href="progress.html">進捗管理</a></li>
+                <li><a href="community.html">コミュニティー</a></li>
+                <li><a href="login.html">ログイン</a></li> 
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h2>DXを学ぶための便利な学習アプリ</h2>
+            <p>楽しく学べて、進捗管理もできる！</p>
+            <a href="study.html" class="btn">今すぐ始める</a>
+        </section>
+        
+        <section class="features">
+            <h2>主な機能</h2>
+            <div class="feature-grid">
+                
+                <div class="feature-card">
+                    <h4>勉強 </h4>
+                    <p>教材を使った基礎学習ができます。</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>クイズ </h4>
+                    <p>学んだ内容をクイズで確認できます。</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>進捗管理 [cite: 34]</h4>
+                    <p>どれくらい学習が進んでいるか可視化します。</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>コミュニティー [cite: 35]</h4>
+                    <p>他のユーザーと情報共有や交流ができます。</p>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>勉強 - DX学習支援アプリ</title>
+    <style>
+        /* --- 基本スタイル (style.css に書く内容) --- */
+        body {
+            font-family: sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            color: #333;
+        }
+        header {
+            background: #fff;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header h1 {
+            color: #007bff;
+            margin: 0;
+            font-size: 1.5rem;
+        }
+        header h1 a {
+            text-decoration: none;
+            color: inherit;
+        }
+        header nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 1.5rem;
+        }
+        header nav a {
+            text-decoration: none;
+            color: #555;
+            font-weight: bold;
+        }
+        header nav a.active {
+            color: #007bff;
+        }
+
+        /* --- study.html 専用のスタイル --- */
+        .study-container {
+            display: flex;
+            flex-wrap: wrap; /* スマホ用に折り返し */
+            gap: 2rem;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .main-content {
+            flex: 3; /* 3:1の比率でメインを広く */
+            min-width: 300px; /* 最小幅 */
+        }
+        .sidebar {
+            flex: 1;
+            background: #ffffff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            min-width: 250px;
+        }
+
+        /* タブ切り替え */
+        .tab-buttons {
+            display: flex;
+            gap: 1rem;
+            border-bottom: 2px solid #ddd;
+            margin-bottom: 1.5rem;
+        }
+        .tab-btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #777;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+        .tab-btn.active { /* JavaScriptでこのクラスを付け外しする */
+            color: #007bff;
+            border-bottom-color: #007bff;
+        }
+        .tab-btn:hover {
+            background: #f4f7f6;
+        }
+
+        /* タブの中身 */
+        .tab-content {
+            display: none; /* JavaScriptで表示を切り替える */
+        }
+        .tab-content.active {
+            display: block;
+        }
+
+        /* 学習課題のスタイル */
+        .task-card {
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            margin-bottom: 1.5rem;
+        }
+        .task-card h4 {
+            color: #007bff;
+            margin-top: 0;
+        }
+        .task-card p {
+            line-height: 1.6;
+        }
+        .task-card strong {
+            color: #333;
+        }
+        .task-card .keywords {
+            font-size: 0.9rem;
+            color: #555;
+            background: #f4f7f6;
+            padding: 0.5rem;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1><a href="index.html">DX学習支援アプリ</a></h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">ホーム</a></li>
+                <li><a href="study.html" class="active">勉強</a></li>
+                <li><a href="quiz.html">クイズ</a></li>
+                <li><a href="progress.html">進捗管理</a></li>
+                <li><a href="community.html">コミュニティー</a></li>
+                <li><a href="login.html">ログイン</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="study-container">
+        <main class="main-content">
+            <h2>学習モード</h2>
+            
+            <div class="tab-buttons">
+                <button class="tab-btn active" data-tab="beginner">初級</button>
+                <button class="tab-btn" data-tab="intermediate">中級</button>
+                <button class="tab-btn" data-tab="advanced">上級</button>
+            </div>
+
+            <div id="beginner" class="tab-content active">
+                <h3>初級：DXの基本を理解しよう</h3>
+                
+                <div class="task-card">
+                    <h4>トピック 1: DXとは？</h4>
+                    <p><strong>課題:</strong> 「DX（デジタルトランスフォーメーション）」とは何かを調べてみましょう。単なる「IT化」と「DX」は何が違うのか、自分の言葉で説明できるようになるのが目標です。</p>
+                    <p class="keywords"><strong>キーワード:</strong> 変革、ビジネスモデル、競争上の優位性</p>
+                </div>
+                
+                <div class="task-card">
+                    <h4>トピック 2: なぜ今DXが必要なの？</h4>
+                    <p><strong>課題:</strong> 経済産業省が警告した「2025年の崖」という言葉について調べてみましょう。なぜ古いシステム（レガシーシステム）が問題になるのかを理解します。</p>
+                    <p class="keywords"><strong>キーワード:</strong> 2025年の崖、レガシーシステム、ブラックボックス化</p>
+                </div>
+                
+                <div class="task-card">
+                    <h4>トピック 3: 身近なDXの例</h4>
+                    <p><strong>課題:</strong> あなたの身の回りにある「DX」の例を探してみましょう。（例：飲食店のモバイルオーダー、銀行アプリ、サブスクリプションサービスなど）</p>
+                </div>
+            </div>
+
+            <div id="intermediate" class="tab-content">
+                <h3>中級：DXを支える技術</h3>
+                
+                <div class="task-card">
+                    <h4>トピック 1: AI (人工知能)</h4>
+                    <p><strong>課題:</strong> AIがビジネスでどのように使われているか、具体的な事例を3つ探してみましょう。（例：画像認識、需要予測、チャットボット）</p>
+                    <p class="keywords"><strong>キーワード:</strong> 機械学習、ディープラーニング</p>
+                </div>
+
+                <div class="task-card">
+                    <h4>トピック 2: IoT (モノのインターネット)</h4>
+                    <p><strong>課題:</strong> 「IoT」とは何かを説明し、それが使われている製品やサービス（例：スマート家電、工場の遠隔監視）を挙げてください。</p>
+                    <p class="keywords"><strong>キーワード:</strong> センサー、データ収集、遠隔操作</p>
+                </div>
+
+                <div class="task-card">
+                    <h4>トピック 3: クラウドコンピューティング</h4>
+                    <p><strong>課題:</strong> 「SaaS」「PaaS」「IaaS」の3つの言葉の違いを調べて、それぞれに該当するサービス例（例：Gmail, AWSなど）を挙げてください。</p>
+                    <p class="keywords"><strong>キーワード:</strong> 所有から利用へ、スケーラビリティ</p>
+                </div>
+            </div>
+
+            <div id="advanced" class="tab-content">
+                <h3>上級：DXの実践</h3>
+                
+                <div class="task-card">
+                    <h4>トピック 1: データドリブン経営</h4>
+                    <p><strong>課題:</strong> 「データドリブン」とは何か、なぜDXの推進にデータ活用が不可欠なのかを説明してください。</p>
+                    <p class="keywords"><strong>キーワード:</strong> データ分析、意思決定、KPI</p>
+                </div>
+
+                <div class="task-card">
+                    <h4>トピック 2: アジャイル開発</h4>
+                    <p><strong>課題:</strong> DXプロジェクトでよく採用される「アジャイル開発」とはどのような手法か、従来の「ウォーターフォール開発」と比較してメリットを説明してください。</p>
+                    <p class="keywords"><strong>キーワード:</strong> スピード、柔軟性、顧客価値</p>
+                </div>
+            </div>
+            
+            </main>
+
+        <aside class="sidebar">
+            <h3>学習メニュー</h3>
+            <ul>
+                <li>おすすめ</li>
+                <li>気に入る</li>
+                <li>復習</li>
+                <li>ブックマーク</li>
+            </ul>
+            <hr>
+            <h3>ペース設定</h3>
+            <p>学習時間や進める速度を設定できます。</p>
+            <div>
+                <label for="study-pace">学習ペース (分/日):</label>
+                <input type="number" id="study-pace" value="30" style="width: 60px;">
+            </div>
+        </aside>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabs = document.querySelectorAll('.tab-btn');
+            const contents = document.querySelectorAll('.tab-content');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // 1. 全てのタブとコンテンツから 'active' を外す
+                    tabs.forEach(t => t.classList.remove('active'));
+                    contents.forEach(c => c.classList.remove('active'));
+
+                    // 2. クリックされたタブを 'active' にする
+                    tab.classList.add('active');
+                    
+                    // 3. 対応するコンテンツを 'active' にする
+                    // (tabの data-tab="beginner" と contentの id="beginner" を紐付ける)
+                    const contentId = tab.getAttribute('data-tab');
+                    document.getElementById(contentId).classList.add('active');
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

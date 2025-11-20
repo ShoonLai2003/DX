@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DXクイズ</title>
+    <style>
+        /* 見た目を整える簡単なCSSです */
+        body {
+            font-family: sans-serif;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        #quiz-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            max-width: 600px;
+            margin: 0 auto; /* 中央寄せ */
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+        }
+        .choice-btn {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            background-color: #eef;
+            border: 1px solid #ccd;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            text-align: left;
+        }
+        .choice-btn:hover {
+            background-color: #dbeaff;
+        }
+        #result-message {
+            margin-top: 20px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        #hint-btn {
+            background: none;
+            border: none;
+            color: #888;
+            text-decoration: underline;
+            cursor: pointer;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div id="quiz-container">
+    <h1>DXクイズ（初級）</h1>
+    
+    <h3 id="question-text">読み込み中...</h3>
+
+    <div id="choices-container"></div>
+
+    <button id="hint-btn" onclick="showHint()">ヒントを見る</button>
+    <p id="hint-text" style="display:none; color:#666; font-size:14px;"></p>
+
+    <p id="result-message"></p>
+</div>
+
+<script>
+    // 1. クイズのデータを用意（DXに関する初級問題）
+    const quizData = [
+        {
+            question: "「DX」は何の略称でしょうか？",
+            choices: ["Digital Transformation", "Digital Xylophone", "Daily Exchange", "Data X-ray"],
+            correct: "Digital Transformation",
+            hint: "英語で「変革」を意味する単語が入ります。"
+        },
+        {
+            question: "経済産業省が警告している、古いシステムを使い続けることによる経済損失のリスクを何と呼ぶ？",
+            choices: ["2025年の崖", "2030年の壁", "ITバブル崩壊", "デジタル赤字"],
+            correct: "2025年の崖",
+            hint: "「20xx年の崖」というフレーズが有名です。"
+        },
+        {
+            question: "DX推進において重要な、データの保存や処理をインターネット経由で行う仕組みは？",
+            choices: ["クラウドコンピューティング", "フロッピーディスク", "USBメモリ", "ハードディスク"],
+            correct: "クラウドコンピューティング",
+            hint: "空に浮かぶ「雲」をイメージしてください。"
+        }
+    ];
+
+    let currentQuestionIndex = 0; // 現在何問目か
+
+    // HTMLの要素を取得
+    const questionText = document.getElementById("question-text");
+    const choicesContainer = document.getElementById("choices-container");
+    const resultMessage = document.getElementById("result-message");
+    const hintText = document.getElementById("hint-text");
+
+    // 2. 問題を表示する関数
+    function loadQuestion() {
+        const currentQuiz = quizData[currentQuestionIndex];
+
+        // 問題文セット
+        questionText.textContent = `Q${currentQuestionIndex + 1}. ${currentQuiz.question}`;
+        
+        // 以前の選択肢や結果をクリア
+        choicesContainer.innerHTML = "";
+        resultMessage.textContent = "";
+        hintText.style.display = "none";
+
+        // 選択肢ボタンを作る
+        currentQuiz.choices.forEach(choice => {
+            const button = document.createElement("button");
+            button.textContent = choice;
+            button.classList.add("choice-btn"); // CSSクラスを適用
+            button.onclick = () => checkAnswer(choice); // クリック時の動作
+            choicesContainer.appendChild(button);
+        });
+    }
+
+    // 3. 答え合わせをする関数
+    function checkAnswer(selectedAnswer) {
+        const currentQuiz = quizData[currentQuestionIndex];
+
+        if (selectedAnswer === currentQuiz.correct) {
+            resultMessage.textContent = "正解です！🎉";
+            resultMessage.style.color = "green";
+            
+            // 1秒後に次の問題へ（最後の問題なら終了表示）
+            setTimeout(() => {
+                currentQuestionIndex++;
+                if (currentQuestionIndex < quizData.length) {
+                    loadQuestion();
+                } else {
+                    endQuiz();
+                }
+            }, 1500);
+
+        } else {
+            resultMessage.textContent = "不正解... もう一度選んでください。";
+            resultMessage.style.color = "red";
+        }
+    }
+
+    // ヒントを表示する関数
+    function showHint() {
+        const currentQuiz = quizData[currentQuestionIndex];
+        hintText.textContent = `ヒント: ${currentQuiz.hint}`;
+        hintText.style.display = "block";
+    }
+
+    // クイズ終了時の処理
+    function endQuiz() {
+        questionText.textContent = "すべての問題が終了しました！";
+        choicesContainer.innerHTML = "";
+        resultMessage.textContent = "お疲れ様でした。";
+        document.getElementById("hint-btn").style.display = "none";
+    }
+
+    // 最初に実行
+    loadQuestion();
+</script>
+
+</body>
+</html>

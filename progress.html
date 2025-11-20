@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>進捗管理 - DX学習支援アプリ</title>
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        /* --- 基本スタイル (style.css に書く内容) --- */
+        body {
+            font-family: sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            color: #333;
+        }
+        header {
+            background: #fff;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header h1 {
+            color: #007bff;
+            margin: 0;
+            font-size: 1.5rem;
+        }
+        header h1 a {
+            text-decoration: none;
+            color: inherit;
+        }
+        header nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 1.5rem;
+        }
+        header nav a {
+            text-decoration: none;
+            color: #555;
+            font-weight: bold;
+        }
+        header nav a.active {
+            color: #007bff;
+        }
+
+        /* --- progress.html 専用のスタイル --- */
+        .page-title {
+            padding: 0 2rem;
+            max-width: 1200px;
+            margin: 1.5rem auto 0;
+        }
+        
+        .progress-grid {
+            display: grid;
+            /* 画面幅に応じて、300px以上のカードを自動で並べる */
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .card {
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .card h3 {
+            margin-top: 0;
+            color: #007bff;
+        }
+        
+        /* プログレスバーのスタイル */
+        .progress-bar {
+            width: 100%;
+            background-color: #eee;
+            border-radius: 5px;
+            height: 20px;
+            overflow: hidden;
+        }
+        .progress-bar-inner {
+            width: 75%; /* JSでこの幅を変更する */
+            height: 100%;
+            background-color: #007bff;
+            text-align: center;
+            color: white;
+            line-height: 20px;
+            font-size: 0.8rem;
+        }
+        
+        /* リマインダー */
+        .reminder-form {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        .reminder-form input[type="time"] {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 0.5rem;
+        }
+        .reminder-form button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 0.6rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1><a href="index.html">DX学習支援アプリ</a></h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">ホーム</a></li>
+                <li><a href="study.html">勉強</a></li>
+                <li><a href="quiz.html">クイズ</a></li>
+                <li><a href="progress.html" class="active">進捗管理</a></li>
+                <li><a href="community.html">コミュニティー</a></li>
+                <li><a href="login.html">ログイン</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <h2 class="page-title">あなたの進捗</h2>
+
+    <main class="progress-grid">
+    
+        <div class="card">
+            <h3>今週の目標</h3>
+            <p><strong>目標:</strong> 初級クイズ 完了</p>
+            <p>進捗： 75%</p>
+            <div class="progress-bar">
+                <div class="progress-bar-inner">75%</div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h3>学習ポイント</h3>
+            <p style="font-size: 2rem; font-weight: bold; margin: 0;">1,200 Pt</p>
+            <p>（全ユーザー中 85位）</p>
+        </div>
+
+        <div class="card">
+            <h3>リマインダー設定</h3>
+            <p>学習を忘れないよう通知します。</p>
+            <div class="reminder-form">
+                <label for="reminder-time">通知時間：</label>
+                <input type="time" id="reminder-time" value="21:00">
+                <button id="set-reminder">設定</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>データ分析 (学習ペース)</h3>
+            <p>直近7日間の学習時間（分）</p>
+            <canvas id="paceChart"></canvas>
+        </div>
+        
+        <div class="card">
+            <h3>データ分析 (強み・弱み)</h3>
+            <p>クイズの正答率に基づきます</p>
+            <canvas id="radarChart"></canvas>
+        </div>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- グラフ1: 学習ペース (棒グラフ) ---
+            const paceCtx = document.getElementById('paceChart').getContext('2d');
+            new Chart(paceCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['7日前', '6日前', '昨日', '水', '木', '金', '今日'],
+                    datasets: [{
+                        label: '学習時間 (分)',
+                        data: [30, 45, 10, 60, 20, 90, 15],
+                        backgroundColor: '#007bff'
+                    }]
+                },
+                options: {
+                    scales: {
+                        y: { beginAtZero: true }
+                    }
+                }
+            });
+
+            // --- グラフ2: 強み・弱み (レーダーチャート) ---
+            const radarCtx = document.getElementById('radarChart').getContext('2d');
+            new Chart(radarCtx, {
+                type: 'radar',
+                data: {
+                    labels: ['基礎知識', 'IT技術', 'データ分析', '戦略立案', '事例理解'],
+                    datasets: [{
+                        label: 'あなたのスキル',
+                        data: [8, 6, 9, 4, 7], // 10段階評価のダミーデータ
+                        fill: true,
+                        backgroundColor: 'rgba(0, 123, 255, 0.2)',
+                        borderColor: 'rgb(0, 123, 255)',
+                        pointBackgroundColor: 'rgb(0, 123, 255)',
+                    }]
+                },
+                options: {
+                    scales: {
+                        r: {
+                            beginAtZero: true,
+                            max: 10 // 評価の最大値
+                        }
+                    }
+                }
+            });
+            
+            // --- リマインダー機能 (ダミー) ---
+            const reminderBtn = document.getElementById('set-reminder');
+            reminderBtn.addEventListener('click', () => {
+                const time = document.getElementById('reminder-time').value;
+                alert(time + 'にリマインダーを設定しました！ (実際には通知APIを使います)');
+                // TODO: ここで通知を予約する処理 (Notification API) を書く
+            });
+        });
+    </script>
+</body>
+</html>
